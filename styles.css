@@ -328,33 +328,41 @@ main > section {
   filter: blur(8px);
   z-index: 0;
 }
-.hero__phone {
+/* hero device pair — same Check-In screen in both themes */
+.hero__phones {
   position: relative;
   z-index: 1;
-  width: 296px;
-  border-radius: 46px;
-  box-shadow: 0 30px 70px -22px rgba(15,40,38,.55), 0 12px 30px rgba(15,40,38,.22);
-}
-.hero__phone img { display: block; width: 100%; border-radius: 46px; }
-/* a small floating "moment saved" pill */
-.hero__chip {
-  position: absolute;
-  z-index: 2;
-  left: -8%;
-  bottom: 16%;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--surface-2);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  font-size: .86rem;
-  color: var(--ink);
-  border: 1px solid var(--hairline-soft);
+  justify-content: center;
 }
-.hero__chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--e-optimal); }
-.hero__chip b { font-weight: 600; }
+.hero__phones .phone { width: 232px; flex: 0 0 232px; }
+.hero__phone { position: relative; }
+.hero__phone--light {
+  z-index: 2;
+  margin-right: -82px;
+  transform: rotate(-5deg) translateY(-14px);
+}
+.hero__phone--dark {
+  z-index: 1;
+  transform: rotate(5deg) translateY(14px);
+}
+.hero__phone figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  padding: 4px 13px;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--hairline-soft);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
 
 /* ── screens showcase ────────────────────────────────────── */
 .screens { border-top: 1px solid var(--hairline-soft); }
@@ -363,12 +371,12 @@ main > section {
   gap: 40px 30px;
   justify-content: center;
   flex-wrap: wrap;
-  padding-bottom: 70px;
+  padding-bottom: 104px;
 }
 .screens__row .phone--lg { width: 252px; flex: 0 0 252px; position: relative; }
 .screens figcaption {
   position: absolute;
-  bottom: -46px;
+  bottom: -66px;
   left: 0; right: 0;
   text-align: center;
   font-size: .86rem;
@@ -380,7 +388,7 @@ main > section {
   font-size: 1.04rem;
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: 1px;
+  margin-bottom: 4px;
 }
 
 /* ── interactive check-in demo ───────────────────────────── */
@@ -762,7 +770,6 @@ main > section {
   .site-nav__links { gap: 16px; flex-wrap: wrap; }
   .site-nav__links a:not(.nav-cta) { display: none; }
   .hero__art { min-height: 440px; }
-  .hero__chip { left: 0; }
   .feature-grid { grid-template-columns: 1fr; }
   .screens__row { gap: 64px 24px; }
   .plus__grid { grid-template-columns: 1fr; }
@@ -774,6 +781,8 @@ main > section {
 @media (max-width: 420px) {
   .brand-text__sub { display: none; }
   .atmospheres__phones { flex-direction: column; align-items: center; }
+  .hero__phones .phone { width: 176px; flex-basis: 176px; }
+  .hero__phone--light { margin-right: -60px; }
 }
 
 /* Respect users who prefer reduced motion */
