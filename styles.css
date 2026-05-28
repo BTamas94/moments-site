@@ -298,7 +298,7 @@ main > section {
 .hero__copy { max-width: 600px; }
 .hero h1 { margin-bottom: 26px; }
 .hero h1 em { color: var(--primary); }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 30px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 30px; align-items: center; }
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
