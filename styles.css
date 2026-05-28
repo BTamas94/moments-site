@@ -299,6 +299,7 @@ main > section {
 .hero h1 { margin-bottom: 26px; }
 .hero h1 em { color: var(--primary); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 30px; align-items: center; }
+.hero__cta img { width: 160px;}
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
